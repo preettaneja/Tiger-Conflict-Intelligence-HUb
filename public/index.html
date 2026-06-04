@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiger Conflict Intelligence Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass reveal reveal-left">
+      <div>
+        <div class="brand">
+          <div class="brand-mark floaty">🐯</div>
+          <div>
+            <p class="eyebrow">GeoRisk Intelligence</p>
+            <h1>Conflict Intelligence Hub</h1>
+          </div>
+        </div>
+        <p class="sidebar-copy">Professional monitoring dashboard for identifying high-risk human–wildlife conflict zones near villages, resorts, roads, and water-linked corridors.</p>
+      </div>
+
+      <div class="control-card hover-lift reveal reveal-up">
+        <label for="riskFilter">Risk level</label>
+        <select id="riskFilter">
+          <option value="all">All levels</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="control-card hover-lift reveal reveal-up">
+        <label for="searchInput">Search</label>
+        <input id="searchInput" type="text" placeholder="Settlement, species, conflict type" />
+      </div>
+
+      <div class="control-row reveal reveal-up">
+        <button id="reloadBtn" class="btn btn-primary glow-on-hover">Reload SQL data</button>
+        <button id="focusBtn" class="btn btn-secondary glow-on-hover">Focus hotspots</button>
+      </div>
+
+      <div class="status-card hover-lift reveal reveal-up">
+        <span class="pulse"></span>
+        <div>
+          <strong>System status</strong>
+          <p id="systemStatus">Connected to SQL-derived incident model</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero glass reveal reveal-up">
+        <div>
+          <p class="eyebrow">Predictive wildlife safety platform</p>
+          <h2>Map-driven risk assessment for tiger conflict prevention</h2>
+          <p class="hero-copy">Combines historical incidents, environmental factors, species involvement, settlement proximity, and response outcomes into one professional operational dashboard.</p>
+        </div>
+        <div class="hero-badges">
+          <span class="badge hover-lift">Incident Analytics</span>
+          <span class="badge hover-lift">Hotspot Mapping</span>
+          <span class="badge hover-lift">Response Monitoring</span>
+        </div>
+      </header>
+
+      <section class="metrics-grid" id="metricsGrid"></section>
+
+      <section class="content-grid">
+        <div class="panel glass map-panel reveal reveal-up">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Geospatial monitoring</p>
+              <h3>Conflict hotspot map</h3>
+            </div>
+            <div class="legend">
+              <span><i class="dot critical"></i> High</span>
+              <span><i class="dot elevated"></i> Medium</span>
+              <span><i class="dot watch"></i> Low</span>
+            </div>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <div class="panel glass chart-panel reveal reveal-right">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Trend snapshot</p>
+              <h3>Distribution overview</h3>
+            </div>
+          </div>
+          <div class="mini-chart-grid">
+            <div class="mini-chart hover-lift">
+              <h4>Risk distribution</h4>
+              <div id="riskBars"></div>
+            </div>
+            <div class="mini-chart hover-lift">
+              <h4>Conflict types</h4>
+              <div id="typeBars"></div>
+            </div>
+            <div class="mini-chart hover-lift">
+              <h4>Response outcomes</h4>
+              <div id="outcomeBars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel glass table-panel reveal reveal-up">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Operational records</p>
+              <h3>Incident intelligence table</h3>
+            </div>
+            <span id="incidentCount" class="table-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Settlement</th>
+                  <th>Risk</th>
+                  <th>Conflict</th>
+                  <th>Species</th>
+                  <th>Hotspot Score</th>
+                </tr>
+              </thead>
+              <tbody id="incidentTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel glass insights-panel reveal reveal-right">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Actionable insight</p>
+              <h3>Priority watchlist</h3>
+            </div>
+          </div>
+          <div id="watchlist"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
